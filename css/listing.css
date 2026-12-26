@@ -1,0 +1,58 @@
+/* GREENWorld - dynamic listing pages (packages.php / hotels.php): filters, card extras, booking modal */
+
+/* ---- Package filter bar ---- */
+.filter-form { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: flex-end; }
+.filter-form .ff { display: flex; flex-direction: column; gap: 4px; }
+.filter-form .ff label { font-size: .8rem; color: var(--gray-color); font-weight: 600; }
+.filter-form input, .filter-form select { padding: 10px 14px; border: 1px solid #ddd; border-radius: 5px; font-size: .95rem; font-family: inherit; min-width: 140px; }
+.filter-form .ff-search input { min-width: 240px; }
+.filter-form input:focus, .filter-form select:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(45,106,79,.1); }
+.filter-form .btn-primary, .filter-form .btn-secondary { cursor: pointer; padding: 11px 22px; }
+.result-count { text-align: center; color: var(--gray-color); margin-bottom: 1.5rem; }
+.no-results { text-align: center; padding: 60px 20px; color: var(--gray-color); }
+.no-results i { font-size: 3rem; color: #ccc; display: block; margin-bottom: 12px; }
+
+/* ---- Package card extras ---- */
+.package-card .desc { color: var(--gray-color); font-size: .9rem; margin: .4rem 0 .6rem; }
+.package-card .slots { font-size: .85rem; font-weight: 600; margin: .3rem 0; }
+.slots.ok { color: #2d6a4f; } .slots.low { color: #d9822b; } .slots.none { color: #c0392b; }
+.package-card .window { font-size: .8rem; color: var(--gray-color); }
+.package-card .btn-secondary[disabled], .hotel-card .btn-secondary[disabled] { opacity: .5; cursor: not-allowed; }
+a.btn-secondary.book-link { display: inline-block; text-decoration: none; }
+
+/* ---- Hotel card extras ---- */
+.hotel-card .room-tag { display: inline-block; background: #e9f5ef; color: var(--primary-color); font-size: .75rem; padding: 3px 10px; border-radius: 12px; margin-bottom: 6px; }
+.hotel-card .rooms-left { font-size: .82rem; font-weight: 600; margin-top: 4px; }
+.hotel-card .stay-total { font-size: .8rem; color: var(--gray-color); }
+.hotel-filters .filter-group input[type=number], .hotel-filters .filter-group select { width: 100%; padding: 8px 10px; border: 1px solid #ddd; border-radius: 5px; margin-bottom: 6px; font-family: inherit; }
+.hotel-filters .filter-actions { display: flex; gap: 10px; justify-content: center; margin-top: 1.2rem; flex-wrap: wrap; }
+.hotel-filters .filter-actions .btn-primary, .hotel-filters .filter-actions .btn-secondary { cursor: pointer; }
+
+/* ---- Booking modal extras ---- */
+.package-summary { border-left: 4px solid var(--primary-color); }
+.price-calculation { border: 1px solid #ddd; }
+.booking-as { background: #f8f9fa; border-radius: 8px; padding: .8rem 1rem; margin-bottom: 1rem; font-size: .9rem; color: var(--gray-color); }
+.booking-as strong { color: var(--dark-color); }
+.field-hint { font-size: .8rem; color: var(--gray-color); margin-top: 4px; display: block; }
+.avail-note { font-size: .88rem; margin: .4rem 0 1rem; font-weight: 600; }
+.avail-note.ok { color: #2d6a4f; } .avail-note.bad { color: #c0392b; }
+.booking-result { text-align: center; padding: .5rem 0; }
+.booking-result .tick { font-size: 3.2rem; color: #2d6a4f; }
+.booking-result h3 { color: var(--primary-color); margin: .5rem 0; }
+.booking-result dl { text-align: left; background: #f8f9fa; border-radius: 8px; padding: 1rem 1.2rem; margin: 1rem 0; }
+.booking-result dl div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid #eee; }
+.booking-result dl div:last-child { border-bottom: 0; font-weight: 700; color: var(--primary-color); }
+.booking-result .btn-primary { display: inline-block; text-decoration: none; }
+
+.custom-alert { position: fixed; top: 100px; right: 20px; padding: 1rem; border-radius: 5px; display: flex; align-items: center; justify-content: space-between; min-width: 300px; max-width: 400px; z-index: 9999; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
+.custom-alert.alert-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+.custom-alert.alert-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.custom-alert button { background: none; border: none; font-size: 1.2rem; cursor: pointer; margin-left: 1rem; color: inherit; }
+@media (max-width: 768px) {
+    .modal-content { margin: 20px; width: calc(100% - 40px); }
+    .custom-alert { left: 20px; right: 20px; min-width: auto; }
+    .filter-form .ff, .filter-form input, .filter-form select { width: 100%; }
+}
+
+/* hotel pop-up rating pill must never be wider than its card (phones) */
+.hotel-rating-modal { max-width: 100%; box-sizing: border-box; flex-wrap: wrap; }

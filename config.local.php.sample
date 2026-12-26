@@ -1,0 +1,29 @@
+<?php
+/**
+ * Copy this file to  config.local.php  on your server and fill in the values.
+ * config.local.php stays private to the server: never upload it to a public place or share it.
+ * (The web server refuses to serve it; see .htaccess.)
+ *
+ * NOTE: PHP caches files for a few seconds, so after you edit this file a change can take
+ * from 2 seconds (XAMPP) up to about a minute (some shared hosts) to become active.
+ */
+
+// --- required on a live server --------------------------------------------------------
+define('APP_ENV',  'production');                    // visitors never see error details (they go to logs/error.log)
+define('APP_URL',  'https://www.yourdomain.com');    // no trailing slash. In a sub-folder: 'https://yourdomain.com/explore_world'
+define('DB_HOST',  'localhost');                     // usually localhost on shared hosting
+define('DB_NAME',  'cpaneluser_explore_world');      // database created in cPanel
+define('DB_USER',  'cpaneluser_ewuser');             // database user created in cPanel
+define('DB_PASS',  'your-strong-password');
+
+// --- optional security settings (the defaults are sensible; uncomment to change) -------
+// define('ADMIN_IDLE_SECONDS',    1800);   // admin is logged out after 30 minutes without a click
+// define('ADMIN_MAX_SECONDS',    28800);   // ...and after 8 hours in any case
+// define('USER_IDLE_SECONDS',     7200);   // customers: 2 hours idle
+// define('LOGIN_MAX_PER_ACCOUNT',    5);   // wrong passwords per account within the window...
+// define('LOGIN_MAX_PER_IP',        20);   // ...and per visitor address
+// define('LOGIN_WINDOW_SECONDS',   900);   // 15 minutes (also the length of the lock)
+// define('REGISTER_MAX_PER_IP',     10);   // new accounts per address per hour
+// define('BOOKING_MAX_PER_10MIN',   12);   // bookings one customer may make in 10 minutes
+// define('BOOKING_MAX_PENDING',     20);   // unconfirmed bookings one customer may hold
+// define('TRUST_PROXY_HEADERS',  true);    // ONLY if the site is behind a trusted proxy/CDN (e.g. Cloudflare)

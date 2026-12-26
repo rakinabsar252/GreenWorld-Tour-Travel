@@ -1,0 +1,56 @@
+/* GREENWorld - user dashboard (uses the site's CSS variables) */
+.dash-wrap { max-width: 1200px; margin: 0 auto; padding: 100px 20px 50px; }
+.dash-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; margin-bottom: 25px; }
+.dash-header h1 { color: var(--primary-color); font-size: 1.9rem; }
+.dash-header p { color: var(--gray-color); }
+.dash-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.dash-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; margin-bottom: 28px; }
+.dash-stat { background: #fff; border-radius: 12px; box-shadow: var(--shadow); padding: 20px; display: flex; align-items: center; gap: 15px; }
+.dash-stat .icon { width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+.dash-stat h3 { font-size: 1.5rem; line-height: 1.2; color: var(--dark-color); }
+.dash-stat p { color: var(--gray-color); font-size: .85rem; }
+
+.dash-card { background: #fff; border-radius: 12px; box-shadow: var(--shadow); padding: 25px; margin-bottom: 28px; }
+.dash-card h2 { color: var(--primary-color); font-size: 1.25rem; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.dash-card h2 small { color: var(--gray-color); font-weight: 400; font-size: .85rem; }
+
+.profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.info-list { list-style: none; padding: 0; margin: 0 0 15px; }
+.info-list li { display: flex; justify-content: space-between; gap: 15px; padding: 10px 0; border-bottom: 1px solid var(--light-gray); }
+.info-list li span:first-child { color: var(--gray-color); }
+.info-list li span:last-child { font-weight: 500; text-align: right; word-break: break-word; }
+.dash-form .form-group { margin-bottom: 14px; }
+.dash-form .btn-primary { cursor: pointer; border: none; }
+.dash-form hr { border: none; border-top: 1px solid var(--light-gray); margin: 18px 0; }
+
+.table-wrap { overflow-x: auto; }
+.dash-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+.dash-table th { text-align: left; background: var(--light-color); color: var(--gray-color); font-size: .8rem; text-transform: uppercase; letter-spacing: .4px; padding: 12px; }
+.dash-table td { padding: 14px 12px; border-bottom: 1px solid var(--light-gray); vertical-align: top; }
+.dash-table small { display: block; color: var(--gray-color); }
+.dash-table .amount { font-weight: 600; color: var(--primary-color); white-space: nowrap; }
+
+.badge { display: inline-block; padding: 5px 12px; border-radius: 20px; font-size: .78rem; font-weight: 600; }
+.badge-pending   { background: #fff3cd; color: #856404; }
+.badge-confirmed { background: #d4edda; color: #155724; }
+.badge-cancelled { background: #f8d7da; color: #721c24; }
+.badge-completed { background: #d1ecf1; color: #0c5460; }
+.badge-active    { background: #d4edda; color: #155724; }
+
+.empty-state { text-align: center; padding: 35px 15px; color: var(--gray-color); }
+.empty-state i { font-size: 2.4rem; color: var(--light-gray); margin-bottom: 10px; display: block; }
+.empty-state a { color: var(--primary-color); font-weight: 600; }
+
+@media (max-width: 800px) {
+    .profile-grid { grid-template-columns: 1fr; }
+    .dash-wrap { padding-top: 90px; }
+    .dash-header h1 { font-size: 1.5rem; }
+}
+
+/* phones: two summary cards per row instead of one long column */
+@media (max-width: 560px) {
+    .dash-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .dash-stat { flex-direction: column; align-items: flex-start; padding: 14px; gap: 8px; }
+    .dash-stat h3 { font-size: 1.15rem; word-break: break-word; }
+}

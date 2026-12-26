@@ -1,0 +1,8 @@
+# GREENWorld. NOTE: robots.txt only works at the ROOT of a domain (https://yourdomain.com/robots.txt).
+# If the site lives in a sub-folder, copy these rules to the robots.txt of the domain root and prefix the paths.
+User-agent: *
+Disallow: /admin/
+Disallow: /php/
+Disallow: /dashboard.php
+Disallow: /login.php
+Disallow: /register.php
